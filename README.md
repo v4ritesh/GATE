@@ -19,11 +19,9 @@ selectable JPET scanner geometries. The main entry point is
 - Positron polarization and quantum-entanglement settings
 - Digitizer hit and single collection actors for each detector layer
 - A 15-second run interval
-- Two simulation threads
+- Two simulation threads - 15*2 - 30s
 
-The output is a ROOT file containing hit and singles data. The simulation also
-requests `simulation_statistics.txt`.
-
+The output is a ROOT file containing hit and singles data.
 In non-visualization runs, the source activity is 1 MBq. Visualization runs use
 10 events instead of activity-based production. Repeated sensitive cells are
 collapsed to a bounding envelope during visualization by default; the script
@@ -41,13 +39,9 @@ The repository-level Python analysis dependencies can be installed with:
 python3 -m pip install -r requirements.txt
 ```
 
-`requirements.txt` contains NumPy, Uproot, PyArrow, Pandas, and Matplotlib.
-Install OpenGATE separately if it is not already available.
-
 The following files must remain beside `single_scanner.py`:
 
 - `GateMaterials.db`
-- `single_scanner.py`
 
 ## Run the simulation
 
@@ -70,26 +64,6 @@ The `<scanner>` argument accepts:
 - `1+2+3`
 
 Add `vis` as the optional third argument to enable VRML visualization.
-
-### Examples
-
-Run the 33 cm scanner geometry:
-
-```bash
-python3 single_scanner.py 3 output_33cm.root
-```
-
-Run both the brain and 33 cm scanner geometries:
-
-```bash
-python3 single_scanner.py 1+3 output_combined.root
-```
-
-Run the 33 cm geometry with visualization:
-
-```bash
-python3 single_scanner.py 3 output_33cm_vis.root vis
-```
 
 The output filename must end in `.root`. The parent directory is created
 automatically when needed.
@@ -125,58 +99,3 @@ For each detector layer, the script creates:
 Hit records include event, run, thread, track, parent, position, energy, time,
 direction, and volume information. Singles are grouped by layer using
 `EnergyWinnerPosition`.
-
-The script writes the configured ROOT output to the directory containing the
-output path. Run-time statistics are also requested with the filename
-`simulation_statistics.txt`.
-
-## Git usage
-
-This directory is inside the `GATE` Git repository and uses the remote
-`git@github.com:v4ritesh/GATE.git`.
-
-Check repository state:
-
-```bash
-git status
-```
-
-Create and switch to a feature branch:
-
-```bash
-git switch -c feature/my-change
-```
-
-Stage the README or simulation changes:
-
-```bash
-git add README.md single_scanner.py
-```
-
-Review the staged changes:
-
-```bash
-git diff --cached
-```
-
-Commit the changes:
-
-```bash
-git commit -m "Update scanner simulation documentation"
-```
-
-Push the branch:
-
-```bash
-git push -u origin feature/my-change
-```
-
-Update the current branch from the remote:
-
-```bash
-git pull --ff-only
-```
-
-Avoid committing generated files unless they are intentionally part of the
-project. Common generated artifacts in this directory include ROOT files,
-analysis notebooks, Parquet outputs, and `simulation_statistics.txt`.
